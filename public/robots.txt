@@ -1,4 +1,9 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /node_modules/
 
+# Sitemap location
 Sitemap: https://alrehmatdevelopers.com/sitemap.xml
+
+# Crawl-delay (optional, be gentle with small servers)
+Crawl-delay: 5

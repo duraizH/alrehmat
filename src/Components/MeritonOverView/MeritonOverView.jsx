@@ -50,9 +50,9 @@ const MeritonOverView = () => {
         <div className="container mx-auto lg:px-32 md:px-10 px-4 ">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <div className="lg:col-span-3 md:col-span-2">
-              <h1 className="text-[#CBA664] text-2xl sm:text-3xl lg:text-4xl my-4">
+              <h2 className="text-[#CBA664] text-2xl sm:text-3xl lg:text-4xl my-4">
                 About the Project
-              </h1>
+              </h2>
               <p>
                 MERITON HEIGHTS, developed by AL-REHMAT DEVELOPERS, seems to
                 offer a promising living experience in Lahore, catering to those

@@ -93,6 +93,7 @@ const CTA = () => {
                         className="w-full bg-gray-100 text-black border-0 rounded-md p-2 mb-4 focus:bg-gray-200/80 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                         type="text"
                         placeholder="First name"
+                        aria-label="First name"
                         value={inputs.fname || ""}
                         onChange={handleChange}
                         name="fname"
@@ -102,6 +103,7 @@ const CTA = () => {
                         className="w-full bg-gray-100 text-black border-0 rounded-md p-2 mb-4 focus:bg-gray-200/80 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                         type="text"
                         placeholder="Last Name"
+                        aria-label="Last name"
                         value={inputs.lname || ""}
                         onChange={handleChange}
                         name="lname"
@@ -112,6 +114,7 @@ const CTA = () => {
                       className="w-full bg-gray-100  text-black border-0 rounded-md p-2 mb-4 focus:bg-gray-200/80 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                       type="email"
                       placeholder="Email address"
+                      aria-label="Email address"
                       value={inputs.email || ""}
                       onChange={handleChange}
                       name="email"
@@ -122,6 +125,7 @@ const CTA = () => {
                         className="w-full bg-gray-100 text-gray-800 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                         rows={3}
                         placeholder="Your message"
+                        aria-label="Your message"
                         value={inputs.comments || ""}
                         onChange={handleChange}
                         name="comments"

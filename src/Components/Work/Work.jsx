@@ -78,7 +78,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w1}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers construction site progress"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -87,7 +87,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w2}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers residential project aerial view"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -96,7 +96,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w3}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers luxury apartment interiors"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -105,7 +105,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w4}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers community amenities"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -114,7 +114,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w5}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers project landscaping"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -123,7 +123,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w6}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers building exterior design"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -132,7 +132,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w7}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers premium plot development"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -141,7 +141,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "fill" }}
                 src={w8}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat Developers completed project showcase"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -150,7 +150,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "cover" }}
                 src={work1}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat team on-site project inspection"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -159,7 +159,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "cover" }}
                 src={work1}
-                alt="Al Rehmat is trusted"
+                alt="Al-Rehmat construction quality assurance"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -168,7 +168,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "cover" }}
                 src={work2}
-                alt="Al-Rehmat Developers"
+                alt="Al-Rehmat Developers foundation laying ceremony"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -177,7 +177,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "cover" }}
                 src={work3}
-                alt="Al-Rehmat Developers"
+                alt="Al-Rehmat Developers structural engineering work"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -186,7 +186,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "cover" }}
                 src={work4}
-                alt="Al-Rehmat Developers"
+                alt="Al-Rehmat Developers project milestone celebration"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />
@@ -195,7 +195,7 @@ const Work = () => {
               <img
                 style={{ height: "100%", width: "100%", objectFit: "cover" }}
                 src={work5}
-                alt="Al-Rehmat Developers"
+                alt="Al-Rehmat Developers client meeting and consultation"
                 loading="lazy"
                 decoding="async"
                width="800" height="600" />

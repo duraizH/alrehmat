@@ -13,12 +13,16 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Home | Al-Rehmat Developers</title>
-        <meta name="description" content="Welcome to Al-Rehmat Developers. We build premium residential and commercial projects including Meriton and Al-Rehmat Residencia, delivering excellence in real estate." />
+        <title>Al-Rehmat Developers | Premium Real Estate &amp; Construction in Pakistan</title>
+        <meta name="description" content="Al-Rehmat Developers (Al Rehmat Developers) — Pakistan's trusted real estate & construction company. Premium residential & commercial projects including Meriton and Al-Rehmat Residencia. Book your plot today!" />
         <link rel="canonical" href="https://alrehmatdevelopers.com/" />
-        <meta property="og:title" content="Home | Al-Rehmat Developers" />
-        <meta property="og:description" content="Welcome to Al-Rehmat Developers. We build premium residential and commercial projects including Meriton and Al-Rehmat Residencia, delivering excellence in real estate." />
+        <meta property="og:title" content="Al-Rehmat Developers | Premium Real Estate & Construction in Pakistan" />
+        <meta property="og:description" content="Al-Rehmat Developers — Pakistan's trusted real estate & construction company. Premium residential & commercial projects including Meriton and Al-Rehmat Residencia." />
         <meta property="og:url" content="https://alrehmatdevelopers.com/" />
+        <meta property="og:image" content="https://alrehmatdevelopers.com/og-image.jpg" />
+        <meta name="twitter:title" content="Al-Rehmat Developers | Premium Real Estate & Construction" />
+        <meta name="twitter:description" content="Al-Rehmat Developers — Pakistan's trusted real estate & construction. Premium projects including Meriton and Al-Rehmat Residencia." />
+        <meta name="twitter:image" content="https://alrehmatdevelopers.com/og-image.jpg" />
       </Helmet>
       <Hero />
       <Work />

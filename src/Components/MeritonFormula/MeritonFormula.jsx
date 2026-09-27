@@ -26,9 +26,9 @@ const MeritonFormula = () => {
             decoding="async"
            width="800" height="600" />
           <div className="text-center px-4 sm:px-8 lg:px-10 space-y-6">
-            <h1 className="text-[#CBA664] text-2xl sm:text-3xl lg:text-4xl my-4">
+            <h2 className="text-[#CBA664] text-2xl sm:text-3xl lg:text-4xl my-4">
               Winning Formula <br /> Meriton Apartments
-            </h1>
+            </h2>
             <p>
               Our apartments are designed to make life easier, more comfortable
               and more convenient, both inside and out. To complement a healthy,

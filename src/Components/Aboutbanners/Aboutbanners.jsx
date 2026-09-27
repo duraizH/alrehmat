@@ -4,22 +4,17 @@ import vision from "../../assets/about/our-vision.webp"
 import community from "../../assets/about/community.webp"
 import main_about from "../../assets/about/main-about.webp"
 import AboutCard from './AboutCard';
-import { Helmet } from 'react-helmet';
 
 const Aboutbanners = () => {
   return (
     <>
-      <Helmet>
-        <title>About Al-Rehmat</title>
-        <meta name="description" content="About Al Rehmat Developers" />
-      </Helmet>
       <section className="relative bg-white ">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="container text-center mx-auto px-4 sm:px-6">
-            <h1 className="mt-2 mb-10 sm:mb-16 text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight">
+            <h2 className="mt-2 mb-10 sm:mb-16 text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight">
               <br />
               <span className=" text-[#CBA664] ">Why Choose Us</span>
-            </h1>
+            </h2>
           </div>
           <PageTitle heading="Al-Rehmat BRINGS A UNIQUE APPROACH TO PROPERTY DEVELOPMENT">
             Al-Rehmat developers is pioneering its way through the modern

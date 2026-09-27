@@ -50,11 +50,7 @@ setSending(false);
   };
 
   return (
-    <>
-      <Helmet>
-        <title>Contact Al-Rehmat</title>
-        <meta name="description" content="Contact Al Rehmat Developers" />
-      </Helmet>
+    <>
             {showConfetti && (
   <>
     <Confetti width={width} height={height} />
@@ -80,7 +76,7 @@ setSending(false);
   </>
 )}
       <div className="container my-16 sm:my-24 mx-auto px-4 md:px-6" id="Contact-form">
-        <h1 className="sr-only">Contact Al-Rehmat Developers</h1>
+        <h2 className="sr-only">Contact Al-Rehmat Developers</h2>
         <section className="mb-32">
           <div
             className="relative h-[300px] overflow-hidden bg-cover bg-[50%] bg-no-repeat "
@@ -100,6 +96,7 @@ setSending(false);
                         className="w-full bg-gray-100 text-black border-0 rounded-md p-2 mb-4 focus:bg-gray-200/80 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                         type="text"
                         placeholder="First name"
+                        aria-label="First name"
                         value={inputs.fname || ""}
                         onChange={handleChange}
                         name="fname"
@@ -109,6 +106,7 @@ setSending(false);
                         className="w-full bg-gray-100 text-black border-0 rounded-md p-2 mb-4 focus:bg-gray-200/80 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                         type="text"
                         placeholder="Last Name"
+                        aria-label="Last name"
                         value={inputs.lname || ""}
                         onChange={handleChange}
                         name="lname"
@@ -119,6 +117,7 @@ setSending(false);
                       className="w-full bg-gray-100  text-black border-0 rounded-md p-2 mb-4 focus:bg-gray-200/80 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                       type="email"
                       placeholder="Email address"
+                      aria-label="Email address"
                       value={inputs.email || ""}
                       onChange={handleChange}
                       name="email"
@@ -129,6 +128,7 @@ setSending(false);
                         className="w-full bg-gray-100 text-gray-800 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-[#CBA664] transition ease-in-out duration-150"
                         rows={3}
                         placeholder="Your message"
+                        aria-label="Your message"
                         value={inputs.comments || ""}
                         onChange={handleChange}
                         name="comments"

@@ -29,7 +29,8 @@ const Footer = () => {
           <a
             href="https://www.instagram.com/al.rehmat.tm?igsh=MjQ4MXZyaDR5dWxs"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label="Follow Al-Rehmat Developers on Instagram"
           >
             <FontAwesomeIcon
               icon={faInstagram}
@@ -41,7 +42,8 @@ const Footer = () => {
           <a
             href="https://www.facebook.com/alrehmatdeveloper"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label="Follow Al-Rehmat Developers on Facebook"
           >
             <FontAwesomeIcon
               icon={faFacebook}
@@ -68,7 +70,7 @@ const Footer = () => {
             className="link link-hover"
             href="https://www.facebook.com/alrehmatdeveloper"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Al-Rehmat Developers
           </a>
@@ -77,7 +79,7 @@ const Footer = () => {
           Developed by{" "}
           <a
             className="link link-hover"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             target="_blank"
             href="https://www.linkedin.com/in/duraizhaider/"
           >
