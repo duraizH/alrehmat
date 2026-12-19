@@ -1,92 +1,159 @@
-import { Link } from "react-router-dom";
- import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
- import { faFacebook,faInstagram } from "@fortawesome/free-brands-svg-icons";
-
-
+import { Link } from "react-router-dom"
+import logo from "../../assets/logos.png"
+import { company, residencia, meriton } from "../../Data/site.js"
+import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "../ui/Icons"
 
 const Footer = () => {
-     const currentDate = new Date();
-     const currentYear = currentDate.getFullYear();
+	const year = new Date().getFullYear()
 
-  return (
-    <footer className="footer footer-center p-10  text-base-content rounded">
-      <nav className="grid grid-flow-row sm:grid-flow-col gap-4">
-        <Link to="/about" className="link link-hover">
-          About us
-        </Link>
-        <Link to="/projects" className="link link-hover">
-          Projects
-        </Link>
-        <Link to="/registration" className="link link-hover">
-          Dealers Registration
-        </Link>
-        <Link to="/contact" className="link link-hover">
-          Contact Us
-        </Link>
-      </nav>
-      <nav>
-        <div className="grid grid-flow-col gap-4">
-          <a
-            href="https://www.instagram.com/al.rehmat.tm?igsh=MjQ4MXZyaDR5dWxs"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FontAwesomeIcon
-              icon={faInstagram}
-              bounce
-              size="2xl"
-              style={{ color: "#cba664" }}
-            />
-          </a>
-          <a
-            href="https://www.facebook.com/alrehmatdeveloper"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FontAwesomeIcon
-              icon={faFacebook}
-              bounce
-              size="2xl"
-              style={{ color: "#cba664" }}
-            />
-            {/* <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              className="fill-current"
-            >
-              <path d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.331 3.608 1.307.976.975 1.245 2.242 1.307 3.608.058 1.265.069 1.645.069 4.849s-.012 3.584-.07 4.849c-.062 1.366-.331 2.633-1.307 3.608-.975.976-2.242 1.245-3.608 1.307-1.265.058-1.645.069-4.849.069s-3.584-.012-4.849-.07c-1.366-.062-2.633-.331-3.608-1.307-.976-.975-1.245-2.242-1.307-3.608-.058-1.265-.069-1.645-.069-4.849s.012-3.584.07-4.849c.062-1.366.331-2.633 1.307-3.608.975-.976 2.242-1.245 3.608-1.307 1.265-.058 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.011-4.947.072-1.281.062-2.419.331-3.363 1.276-.944.944-1.213 2.082-1.275 3.363-.061 1.28-.072 1.688-.072 4.947s.011 3.667.072 4.947c.062 1.281.331 2.419 1.276 3.363.944.944 2.082 1.213 3.363 1.275 1.28.061 1.688.072 4.947.072s3.667-.011 4.947-.072c1.281-.062 2.419-.331 3.363-1.276.944-.944 1.213-2.082 1.275-3.363.061-1.28.072-1.688.072-4.947s-.011-3.667-.072-4.947c-.062-1.281-.331-2.419-1.276-3.363-.944-.944-2.082-1.213-3.363-1.275-1.28-.061-1.688-.072-4.947-.072zm0 5.838c-3.405 0-6.162 2.757-6.162 6.162s2.757 6.162 6.162 6.162 6.162-2.757 6.162-6.162-2.757-6.162-6.162-6.162zm0 10.324c-2.299 0-4.162-1.863-4.162-4.162s1.863-4.162 4.162-4.162 4.162 1.863 4.162 4.162-1.863 4.162-4.162 4.162zm6.406-11.845c-.796 0-1.442.646-1.442 1.442s.646 1.442 1.442 1.442 1.442-.646 1.442-1.442-.646-1.442-1.442-1.442z" />
-            </svg> */}
-          </a>
-        </div>
-      </nav>
-      <aside>
-        <p>
-          Copyright (c) {currentYear} - All right reserved by{" "}
-          <a
-            className="link link-hover"
-            href="https://www.facebook.com/alrehmatdeveloper"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Al-Rehmat Developers
-          </a>
-        </p>
-        <p>
-          Developed by{" "}
-          <a
-            className="link link-hover"
-            rel="noreferrer"
-            target="_blank"
-            href="https://www.linkedin.com/in/duraiz-hanjra-6a982b245/"
-          >
-            Duraiz Haider
-          </a>
-        </p>
-      </aside>
-    </footer>
-  );
+	return (
+		<footer className="bg-[#070e22] text-white/75">
+			<div className="gold-rule" aria-hidden="true" />
+			<div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
+				<div className="lg:col-span-1">
+					<Link to="/" aria-label="Al-Rehmat Developers — home" className="inline-block rounded-lg bg-white px-3 py-2">
+						<img src={logo} alt="Al-Rehmat Developers" width="1385" height="269" className="h-8 w-auto" loading="lazy" decoding="async" />
+					</Link>
+					<p className="mt-5 text-sm leading-relaxed">
+						{company.name} is a Lahore real estate developer with {company.experienceYears}+ years of experience, building
+						RUDA-approved {residencia.name} on Sheikhupura Road and {meriton.name} in Bahria Town.
+					</p>
+					<div className="mt-6 flex gap-3">
+						<a
+							href={company.social.facebook}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Al-Rehmat Developers on Facebook"
+							className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-gold transition hover:bg-gold hover:text-ink"
+						>
+							<FacebookIcon />
+						</a>
+						<a
+							href={company.social.instagram}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Al-Rehmat Developers on Instagram"
+							className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-gold transition hover:bg-gold hover:text-ink"
+						>
+							<InstagramIcon />
+						</a>
+						<a
+							href={`https://wa.me/${company.whatsapp.number}`}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Chat with Al-Rehmat Developers on WhatsApp"
+							className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-gold transition hover:bg-gold hover:text-ink"
+						>
+							<WhatsAppIcon />
+						</a>
+					</div>
+				</div>
+
+				<nav aria-label="Projects">
+					<p className="font-arvo text-lg font-bold text-white">Projects in Lahore</p>
+					<ul className="mt-5 grid gap-3 text-sm">
+						<li>
+							<Link to={residencia.path} className="hover:text-gold">
+								{residencia.name} — RUDA approved plots
+							</Link>
+						</li>
+						<li>
+							<Link to={`${residencia.path}#payment-plan`} className="hover:text-gold">
+								Residencia payment plan
+							</Link>
+						</li>
+						<li>
+							<Link to={`${residencia.path}#house-designs`} className="hover:text-gold">
+								Residencia 3D house designs
+							</Link>
+						</li>
+						<li>
+							<Link to={meriton.path} className="hover:text-gold">
+								{meriton.name}, Bahria Town
+							</Link>
+						</li>
+						<li>
+							<Link to="/projects" className="hover:text-gold">
+								All projects
+							</Link>
+						</li>
+					</ul>
+				</nav>
+
+				<nav aria-label="Company">
+					<p className="font-arvo text-lg font-bold text-white">Company</p>
+					<ul className="mt-5 grid gap-3 text-sm">
+						<li>
+							<Link to="/about" className="hover:text-gold">
+								About us
+							</Link>
+						</li>
+						<li>
+							<Link to="/registration" className="hover:text-gold">
+								Dealers registration
+							</Link>
+						</li>
+						<li>
+							<Link to="/contact" className="hover:text-gold">
+								Contact us
+							</Link>
+						</li>
+						<li>
+							<a href="/llms.txt" className="hover:text-gold">
+								Company facts (llms.txt)
+							</a>
+						</li>
+					</ul>
+				</nav>
+
+				<div>
+					<p className="font-arvo text-lg font-bold text-white">Contact</p>
+					<ul className="mt-5 grid gap-4 text-sm">
+						{company.phones.map((p) => (
+							<li key={p.tel} className="flex items-center gap-3">
+								<PhoneIcon className="h-4 w-4 flex-none text-gold" />
+								<a href={`tel:${p.tel}`} className="hover:text-gold">
+									{p.display}
+								</a>
+							</li>
+						))}
+						<li className="flex items-center gap-3">
+							<MailIcon className="h-4 w-4 flex-none text-gold" />
+							<a href={`mailto:${company.email}`} className="hover:text-gold">
+								{company.email}
+							</a>
+						</li>
+						{company.offices.map((o) => (
+							<li key={o.id} className="flex gap-3">
+								<PinIcon className="mt-0.5 h-4 w-4 flex-none text-gold" />
+								<address className="not-italic">
+									{o.streetAddress}, {o.addressLocality}
+								</address>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+			<div className="border-t border-white/10">
+				<div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
+					<p>
+						© {year} {company.name}. All rights reserved.
+					</p>
+					<p>
+						Developed by{" "}
+						<a
+							className="hover:text-gold"
+							rel="noopener noreferrer"
+							target="_blank"
+							href="https://www.linkedin.com/in/duraiz-hanjra-6a982b245/"
+						>
+							Duraiz Haider
+						</a>
+					</p>
+				</div>
+			</div>
+		</footer>
+	)
 }
-export default Footer;
 
+export default Footer

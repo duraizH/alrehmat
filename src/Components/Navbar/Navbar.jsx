@@ -1,138 +1,127 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useRef } from "react"
+import { Link, NavLink, useLocation } from "react-router-dom"
 import logo from "../../assets/logos.png"
-import { Link, useLocation } from 'react-router-dom';
+import { CloseIcon, MenuIcon } from "../ui/Icons"
+
+const navLinks = [
+	{ to: "/", label: "Home", end: true },
+	{ to: "/about", label: "About Us" },
+	{ to: "/projects", label: "Projects" },
+	{ to: "/projects/alrehmat-residencia", label: "Residencia" },
+	{ to: "/registration", label: "Dealers" },
+	{ to: "/contact", label: "Contact" },
+]
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
+	const [scrolled, setScrolled] = useState(false)
+	const [open, setOpen] = useState(false)
+	const location = useLocation()
+	const buttonRef = useRef(null)
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition =
-        window.pageYOffset ||
-        window.scrollY ||
-        document.documentElement.scrollTop ||
-        0;
-      setIsScrolled(scrollPosition > 0);
-    };
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 8)
+		onScroll()
+		window.addEventListener("scroll", onScroll, { passive: true })
+		return () => window.removeEventListener("scroll", onScroll)
+	}, [])
 
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+	// Close the mobile menu on navigation
+	useEffect(() => setOpen(false), [location.pathname])
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
+	// Close on Escape and return focus to the toggle
+	useEffect(() => {
+		if (!open) return
+		const onKey = (e) => {
+			if (e.key === "Escape") {
+				setOpen(false)
+				buttonRef.current?.focus()
+			}
+		}
+		document.addEventListener("keydown", onKey)
+		return () => document.removeEventListener("keydown", onKey)
+	}, [open])
 
-  const closeMobileMenu = useCallback(() => {
-    setIsMobileMenuOpen(false);
-  }, []);
+	// "/projects" would also match the Residencia page, which has its own nav item.
+	const activeFor = (l, isActive) => isActive && !(l.to === "/projects" && location.pathname.startsWith("/projects/alrehmat-residencia"))
 
-  const navLinks = [
-    { to: "/", label: "HOME" },
-    { to: "/about", label: "ABOUT US" },
-    { to: "/projects", label: "PROJECTS" },
-    { to: "/registration", label: "DEALERS REGISTRATION" },
-    { to: "/contact", label: "CONTACT US" },
-  ];
+	const linkClass = (l) => ({ isActive }) =>
+		`nav-link-hover text-[0.82rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
+			activeFor(l, isActive) ? "text-gold-600 nav-link-active" : "text-ink hover:text-gold-600"
+		}`
 
-  const isActiveRoute = (path) => {
-    if (path === "/") return location.pathname === "/";
-    return location.pathname.startsWith(path);
-  };
+	return (
+		<header
+			className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] border-b transition-[background-color,box-shadow,border-color] duration-300 ${
+				scrolled || open ? "bg-white/95 shadow-[0_8px_30px_-12px_rgba(11,21,48,0.25)] border-gray-200/70 backdrop-blur" : "bg-white border-transparent"
+			}`}
+		>
+			<div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+				<Link to="/" className="flex-none" aria-label="Al-Rehmat Developers — home">
+					<img
+						className="h-8 w-auto sm:h-9 lg:h-10"
+						src={logo}
+						alt="Al-Rehmat Developers logo"
+						width="1385"
+						height="269"
+						fetchpriority="high"
+						decoding="async"
+					/>
+				</Link>
 
-  return (
-    <div
-      className={`fixed top-0 right-0 left-0 navbar bg-white z-50 w-full transition-all duration-300 ${
-        isScrolled ? "bg-white shadow-md" : ""
-      }`}
-    >
-      <div className="navbar-start w-full md:w-3/6 px-2">
-        <div className="dropdown">
-          <label
-            tabIndex={0}
-            className="btn btn-ghost lg:hidden"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h8m-8 6h16"
-              />
-            </svg>
-          </label>
-          {isMobileMenuOpen && (
-            <ul
-              tabIndex={0}
-              className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-white rounded-box w-52"
-            >
-              {navLinks.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    className={`font-bold transition-colors duration-200 ${
-                      isActiveRoute(link.to)
-                        ? "text-[#CBA664]"
-                        : "text-black hover:text-[#CBA664]"
-                    }`}
-                    to={link.to}
-                    onClick={closeMobileMenu}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <Link to="/" className="">
-          <img
-            className="w-32 sm:w-40 md:w-48 lg:w-72"
-            src={logo}
-            alt="Al-Rehmat Developers"
-            loading="eager"
-            decoding="async"
-          />
-        </Link>
-      </div>
-      <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
-          {navLinks.map((link) => (
-            <li key={link.to} className="text-black">
-              <Link
-                className={`font-bold relative transition-colors duration-200 nav-link-hover ${
-                  isActiveRoute(link.to)
-                    ? "text-[#CBA664] nav-link-active"
-                    : "text-black hover:text-[#CBA664]"
-                }`}
-                to={link.to}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="navbar-end">
-        <Link
-          to="/contact"
-          className="font-bold btn lg:btn-md md:btn-sm btn-xs text-white outline-none border-[0] bg-[#CBA664] hover:bg-[#b08d55] transition-all duration-300 hover:shadow-lg hover:scale-105"
-        >
-          MEET US
-        </Link>
-      </div>
-    </div>
-  );
+				<nav aria-label="Primary" className="hidden lg:block">
+					<ul className="flex items-center gap-7">
+						{navLinks.map((l) => (
+							<li key={l.to}>
+								<NavLink to={l.to} end={l.end} className={linkClass(l)}>
+									{l.label}
+								</NavLink>
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<div className="flex items-center gap-2">
+					<Link to="/contact" className="btn-gold !px-4 !py-2 text-sm sm:!px-5">
+						Book a visit
+					</Link>
+					<button
+						ref={buttonRef}
+						type="button"
+						className="grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-gray-100 lg:hidden"
+						aria-expanded={open}
+						aria-controls="mobile-menu"
+						aria-label={open ? "Close menu" : "Open menu"}
+						onClick={() => setOpen((o) => !o)}
+					>
+						{open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
+					</button>
+				</div>
+			</div>
+
+			<nav
+				id="mobile-menu"
+				aria-label="Mobile"
+				hidden={!open}
+				className="border-t border-gray-100 bg-white shadow-xl lg:hidden"
+			>
+				<ul className="mx-auto grid max-w-7xl gap-1 px-4 py-4 sm:px-6">
+					{navLinks.map((l) => (
+						<li key={l.to}>
+							<NavLink
+								to={l.to}
+								end={l.end}
+								className={({ isActive }) =>
+									`block rounded-xl px-4 py-3 font-semibold ${activeFor(l, isActive) ? "bg-gold-50 text-gold-700" : "text-ink hover:bg-gray-50"}`
+								}
+							>
+								{l.label}
+							</NavLink>
+						</li>
+					))}
+				</ul>
+			</nav>
+		</header>
+	)
 }
-export default Navbar;
+
+export default Navbar

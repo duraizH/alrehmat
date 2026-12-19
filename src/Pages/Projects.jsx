@@ -1,37 +1,68 @@
-import { Helmet } from "react-helmet"
-import { Link } from "react-router-dom"
-// public assets must be referenced by URL at runtime (served from project root)
-const cardRoyal = "/royal/royalImages/cardRoyal.png";
-const cardRoyalBg = "/royal/royalImages/cardRoyalBg.png";
-import meritonCover from "../assets/meritonCover.jpg"
-import meritonModel from "../assets/meritonModel.png"
-import Card from "../Components/Card/Card.jsx"
+import Seo from "../seo/Seo"
+import { breadcrumbSchema } from "../seo/schema"
+import { meriton, residencia } from "../Data/site.js"
+import PageHero from "../Components/PageHero/PageHero"
+import ProjectCard from "../Components/ProjectCard/ProjectCard"
+import ContactForm from "../Components/ContactForm/ContactForm"
+import residenciaImg from "../assets/royal-residencia/royal1.webp"
+import meritonImg from "../assets/meritonwebp/meritonbuilding.webp"
 
-const Projects = () => {
-	//  useEffect(() => {
-	//    ReactGA.pageview(window.location.pathname + window.location.search);
-	//  }, []);
-	return (
-		<>
-			<Helmet>
-				<title>Projects Al-Rehmat</title>
-				<meta name="description" content="Projects Al Rehmat Developers" />
-			</Helmet>
-			<section className="w-full min-h-[60vh] md:min-h-[calc(100vh-80px)] flex items-center justify-center bg-white px-4 sm:px-6 py-8">
-				<div className="mx-auto grid grid-cols-1 sm:grid-cols-2 max-w-[1200px] gap-4 sm:gap-6 md:gap-8 justify-items-center w-full">
-					<div className=" col-span-1">
-						<Link to={`/projects/meriton`}>
-							<Card imgsrcModel={meritonModel} imgsrcCover={meritonCover} />
-						</Link>
-					</div>
-					<div className=" col-span-1">
-						<Link to={`/projects/alrehmat-residencia`}>
-							<Card imgsrcModel={cardRoyal} imgsrcCover={cardRoyalBg} />
-						</Link>
-					</div>
-				</div>
-			</section>
-		</>
-	)
-}
+const crumbs = [
+	{ name: "Home", path: "/" },
+	{ name: "Projects", path: "/projects" },
+]
+
+const Projects = () => (
+	<>
+		<Seo path="/projects" pageType="CollectionPage" schemas={[breadcrumbSchema(crumbs)]} />
+		<PageHero
+			crumbs={crumbs}
+			eyebrow="Our projects"
+			title="Real estate projects in Lahore"
+			intro="Two legally approved Al-Rehmat projects: an affordable gated housing society on Lahore–Sheikhupura Road and a luxury apartment building in Bahria Town."
+		/>
+		<section aria-label="Projects" className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 md:grid-cols-2 lg:py-24">
+			<div className="reveal-tilt">
+				<ProjectCard
+					headingLevel="h2"
+					to={residencia.path}
+					image={residenciaImg}
+					width={1600}
+					height={900}
+					imageAlt="Illustrative render of modern homes at Al-Rehmat Residencia, Lahore–Sheikhupura Road"
+					badge="RUDA approved · Bookings open"
+					title={residencia.name}
+					location={residencia.location.area}
+					points={[
+						`${residencia.plotSizes.join(", ")} plots`,
+						"20% booking, balance in 36 monthly instalments",
+						"Gated community with mosque, parks & 24/7 security",
+						"3D house elevation designs available",
+					]}
+				/>
+			</div>
+			<div className="reveal-tilt">
+				<ProjectCard
+					headingLevel="h2"
+					to={meriton.path}
+					image={meritonImg}
+					width={986}
+					height={1011}
+					imageAlt="Meriton Apartments building elevation, Bahria Town Lahore"
+					badge="LDA approved"
+					title={meriton.name}
+					location={meriton.location.area}
+					points={[
+						meriton.units.join(", "),
+						"Main 100 ft Maj. Aziz Bhatti Avenue",
+						"Roof-top garden, high-speed elevators, valet parking",
+						"Easy instalment plans",
+					]}
+				/>
+			</div>
+		</section>
+		<ContactForm heading="Not sure which project suits you?" intro="Tell us your budget and plans — our team will recommend the right plot or apartment and share current prices." />
+	</>
+)
+
 export default Projects

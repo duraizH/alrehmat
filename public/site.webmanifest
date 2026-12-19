@@ -1,0 +1,13 @@
+{
+  "name": "Al-Rehmat Developers",
+  "short_name": "Al-Rehmat",
+  "description": "Lahore real estate developer: RUDA-approved Al-Rehmat Residencia plots on instalments and Meriton apartments in Bahria Town.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0B1530",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.png", "sizes": "any", "type": "image/png" }
+  ]
+}

@@ -1,49 +1,32 @@
 {
-  "name": "alrehmatreactnew",
+  "name": "al-rehmat-developers",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.5.2",
-    "@fortawesome/free-brands-svg-icons": "^6.5.2",
-    "@fortawesome/free-regular-svg-icons": "^6.5.2",
-    "@fortawesome/free-solid-svg-icons": "^6.5.2",
-    "@fortawesome/react-fontawesome": "^0.2.2",
-    "@heroicons/react": "^2.0.18",
-    "@material-tailwind/react": "^2.1.4",
-    "@splinetool/react-spline": "^2.2.6",
-    "@splinetool/runtime": "^0.9.492",
-    "emailjs-com": "^3.2.0",
-    "embla-carousel-auto-height": "^8.0.0-rc14",
-    "embla-carousel-autoplay": "^8.0.0-rc14",
-    "embla-carousel-react": "^8.0.0-rc14",
-    "framer-motion": "^10.16.16",
-    "gsap": "^3.12.2",
+    "@emailjs/browser": "^4.4.1",
     "prop-types": "^15.8.1",
     "react": "^18.2.0",
     "react-confetti": "^6.4.0",
     "react-dom": "^18.2.0",
     "react-ga4": "^2.1.0",
-    "react-helmet": "^6.1.0",
-    "react-router-dom": "^6.18.0",
-    "react-scroll": "^1.9.0",
-    "react-snap": "^1.23.0",
-    "react-svg": "^16.1.29",
-    "react-use": "^17.6.0",
+    "react-helmet-async": "^2.0.5",
+    "react-router-dom": "^7.18.8",
     "react-whatsapp-widget": "^2.2.0",
-    "sass": "^1.69.5",
-    "tailwindcss-animated": "^1.1.2"
+    "tailwindcss-animated": "^1.1.2",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
-    "@vitejs/plugin-react": "^4.0.3",
+    "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.16",
     "daisyui": "^3.9.4",
     "eslint": "^8.45.0",
@@ -51,7 +34,11 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
     "postcss": "^8.4.31",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.3.5",
-    "vite": "^4.4.5"
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

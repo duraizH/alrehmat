@@ -1,21 +1,13 @@
-# Dockerfile for React client
-
-# Build react client
-FROM node:20-alpine
-
-# Working directory be app
-WORKDIR /usr/src/app
-
+# ── Build: install deps and produce the prerendered static site ──
+FROM node:20-alpine AS build
+WORKDIR /app
 COPY package*.json ./
-
-###  Installing dependencies
-
-RUN npm install
-
-
-# copy local files to app folder
+RUN npm ci
 COPY . .
+RUN npm run build
 
-EXPOSE 3000
-
-CMD ["npm","run","dev"]
+# ── Serve: unprivileged nginx with security headers, no Node or source code ──
+FROM nginxinc/nginx-unprivileged:1.27-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 8080

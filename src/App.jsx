@@ -1,53 +1,55 @@
-import { useEffect, Suspense, lazy } from "react"
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
+import { useEffect, useState, Suspense, lazy } from "react"
+import { Route, Routes, useLocation } from "react-router-dom"
 import Footer from "./Components/Footer/Footer"
 import Navbar from "./Components/Navbar/Navbar"
 import Loader from "./Components/Loader/Loader"
-import ReactGA from "react-ga4"
-import { Helmet } from "react-helmet"
-import { WhatsAppWidget } from "react-whatsapp-widget"
-import "react-whatsapp-widget/dist/index.css"
+import { trackPageview } from "./analytics"
 
+const Home = lazy(() => import("./Pages/Home"))
 const About = lazy(() => import("./Pages/About"))
 const Contact = lazy(() => import("./Pages/Contact"))
 const DealersRegistration = lazy(() => import("./Pages/DealersRegistration"))
-const Home = lazy(() => import("./Pages/Home"))
-const Meriton = lazy(() => import("./Pages/Meriton"))
 const Projects = lazy(() => import("./Pages/Projects"))
+const Meriton = lazy(() => import("./Pages/Meriton"))
 const RoyalResidenciaPage = lazy(() => import("./Pages/RoyalResidencia"))
+const NotFound = lazy(() => import("./Pages/NotFound"))
+const WhatsApp = lazy(() => import("./Components/WhatsApp/WhatsApp"))
 
-const TRACKING_ID = "G-111B6N0MNE"
-ReactGA.initialize(TRACKING_ID)
-
-function ScrollToTop() {
-	const { pathname } = useLocation()
+function RouteEffects() {
+	const { pathname, hash } = useLocation()
 
 	useEffect(() => {
-		window.scrollTo(0, 0)
+		if (!hash) window.scrollTo(0, 0)
+	}, [pathname, hash])
+
+	useEffect(() => {
+		trackPageview(pathname)
 	}, [pathname])
 
 	return null
 }
 
+/** Mount non-critical widgets only after hydration (keeps SSR markup lean). */
+function useMounted(delay = 0) {
+	const [mounted, setMounted] = useState(false)
+	useEffect(() => {
+		const t = setTimeout(() => setMounted(true), delay)
+		return () => clearTimeout(t)
+	}, [delay])
+	return mounted
+}
+
 function App() {
-	// useEffect(() => {
-	//   ReactGA.pageview(window.location.pathname + window.location.search);
-	// }, []);
+	const showWidgets = useMounted(1500)
 
 	return (
 		<>
-			<Helmet>
-				<meta charSet="utf-8" />
-				<title>Al Rehmat Developers</title>
-				<meta
-					name="google-site-verification"
-					content="ZaamaPju4b_YQslADdx5QhirEtNsrkxE8IGpPmEEHpE"
-				/>
-				<link rel="canonical" href="https://alrehmatdevelopers.com/" />
-			</Helmet>
-			<BrowserRouter>
-				<Navbar />
-				<ScrollToTop />
+			<a href="#main" className="skip-link">
+				Skip to content
+			</a>
+			<Navbar />
+			<RouteEffects />
+			<main id="main">
 				<Suspense fallback={<Loader />}>
 					<Routes>
 						<Route path="/" element={<Home />} />
@@ -56,24 +58,17 @@ function App() {
 						<Route path="/registration" element={<DealersRegistration />} />
 						<Route path="/projects" element={<Projects />} />
 						<Route path="/projects/meriton" element={<Meriton />} />
-						<Route
-							path="/projects/alrehmat-residencia"
-							element={<RoyalResidenciaPage />}
-						/>
-						<Route path="*" element={<Home />} />
+						<Route path="/projects/alrehmat-residencia" element={<RoyalResidenciaPage />} />
+						<Route path="*" element={<NotFound />} />
 					</Routes>
 				</Suspense>
-				<Footer />
-			</BrowserRouter>
-			<WhatsAppWidget
-				style={{ zIndex: "99999999999", position: "relative" }}
-				inputPlaceHolder={"Type your message"}
-				companyName={"Al-Rehmat"}
-				message={
-					"Welcome to Al-Rehmat Developers,\n Please type your query and our agent will respond to you soon.\n Thank you."
-				}
-				phoneNumber="+923010000762"
-			/>
+			</main>
+			<Footer />
+			{showWidgets && (
+				<Suspense fallback={null}>
+					<WhatsApp />
+				</Suspense>
+			)}
 		</>
 	)
 }

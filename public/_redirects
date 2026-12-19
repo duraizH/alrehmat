@@ -1,1 +1,4 @@
-/*    /index.html   200
+# Every route is prerendered to /<route>/index.html, so no SPA catch-all is needed.
+# Unknown URLs get dist/404.html with a real 404 status (better for SEO than a soft 404).
+/index.html            /                              301
+/projects/royal-residencia  /projects/alrehmat-residencia  301
